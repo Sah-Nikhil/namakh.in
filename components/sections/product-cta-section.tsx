@@ -65,7 +65,7 @@ export default function ProductCTASection() {
                       alt={product.name}
                       fill
                       sizes="(min-width: 768px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      className="object-cover object-[center_65%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
                 </div>

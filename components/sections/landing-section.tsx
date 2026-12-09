@@ -52,7 +52,7 @@ export default function LandingSection({ scrollY }: LandingSectionProps) {
             transition={{
               duration: 1.2,
               ease: [0.22, 1, 0.36, 1],
-              opacity: { duration: 0.105 },
+              opacity: { duration: 0.15 },
             }}
           >
             <Image
@@ -90,7 +90,7 @@ export default function LandingSection({ scrollY }: LandingSectionProps) {
           <motion.div
             initial={{ opacity: 0, y: -22, scale: 0.62, filter: "blur(10px)" }}
             animate={{ opacity: 1, y: -40, scale: 1, filter: "blur(0px)" }}
-            transition={{ duration: 1.2, delay: 0.105, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="w-[78vw] max-w-[480px] md:max-w-[760px] lg:max-w-[1180px]"
           >
             <Image
