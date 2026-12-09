@@ -41,7 +41,7 @@ For all customer support, product enquiries, and general assistance.
 Monday – Saturday
 
 
-9:00 AM – 6:00 PM (IST)
+9:00 AM – 4:00 PM (IST)
 
 ## Response Time
 
@@ -174,7 +174,7 @@ hydratewithnamakh@gmail.com
 Monday – Saturday
 
 
-9:00 AM – 6:00 PM IST
+9:00 AM – 4:00 PM IST
 
 ## Address
 

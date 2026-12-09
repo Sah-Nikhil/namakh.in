@@ -21,7 +21,6 @@ export default function NMKGraph() {
       </clipPath>
       </defs>
   <g clipPath="url(#a)"><g style={{display: 'block'}}>
-        <path fill="#171717" d="M-36.002 801.866h927.964V-42.001H-36.002v843.867z"/>
         <path fill="none" stroke="#2a2a35" strokeMiterlimit="10" d="M427.98 379.932h-855.96v-759.864h855.96v759.864z" transform="matrix(1.08412 0 0 1.11055 427.98 379.932)"/>
       </g>
   <g style={{display: 'block'}}>

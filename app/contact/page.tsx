@@ -7,7 +7,7 @@ import Reveal from "@/components/ui/reveal";
 export const metadata: Metadata = {
   title: "Contact — Namakh",
   description:
-    "Questions about your order, our products, or hydration? Email hydratewithnamakh@gmail.com or call +91 95439 90007, Monday to Saturday, 9:00 AM – 6:00 PM IST.",
+    "Questions about your order, our products, or hydration? Email hydratewithnamakh@gmail.com or call +91 95439 90007, Monday to Saturday, 9:00 AM – 4:00 PM IST.",
 };
 
 const EMAIL = "hydratewithnamakh@gmail.com";
@@ -65,7 +65,7 @@ export default function ContactPage() {
             <span className="font-mono text-sm">
               Monday – Saturday
               <br />
-              9:00 AM – 6:00 PM (IST)
+              9:00 AM – 4:00 PM (IST)
             </span>
           </Field>
           <Field label="/ Response Time">

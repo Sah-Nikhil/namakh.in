@@ -40,15 +40,45 @@ export default function LandingSection({ scrollY }: LandingSectionProps) {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_rgba(11,11,13,0.85)_100%)]" />
       </motion.div>
 
+      <motion.div
+        style={{ opacity }}
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        aria-hidden="true"
+      >
+        <motion.div style={{ scale: logoScale, y: logoY }}>
+          <motion.div
+            initial={{ opacity: 0, y: -22, scale: 0.62, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: -40, scale: 1, filter: "blur(0px)" }}
+            transition={{
+              duration: 1.2,
+              ease: [0.22, 1, 0.36, 1],
+              opacity: { duration: 0.15 },
+            }}
+          >
+            <Image
+              src="/assets/namakh_logo_droplet.png"
+              alt=""
+              width={610}
+              height={347}
+              className="h-auto w-[110vw] max-w-[1000px] opacity-[0.16]"
+            />
+          </motion.div>
+        </motion.div>
+      </motion.div>
+
       {/* ---- Top kicker ---- */}
       <motion.div
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         style={{ opacity }}
         className="absolute top-[18vh] left-1/2 -translate-x-1/2 text-center"
       >
-        <span className="kicker">Precision Electrolytes · Engineered · Est. India</span>
+        <motion.span
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="kicker inline-block"
+        >
+          Precision Electrolytes · Engineered · Est. India
+        </motion.span>
       </motion.div>
 
       {/* ---- Wordmark (scroll-driven) ---- */}
@@ -60,7 +90,7 @@ export default function LandingSection({ scrollY }: LandingSectionProps) {
           <motion.div
             initial={{ opacity: 0, y: -22, scale: 0.62, filter: "blur(10px)" }}
             animate={{ opacity: 1, y: -40, scale: 1, filter: "blur(0px)" }}
-            transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="w-[78vw] max-w-[480px] md:max-w-[760px] lg:max-w-[1180px]"
           >
             <Image
@@ -76,7 +106,7 @@ export default function LandingSection({ scrollY }: LandingSectionProps) {
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="-mt-2 max-w-xl px-6 text-center text-base font-light leading-snug text-bone-dim md:text-xl"
           >
             {" "}
@@ -92,12 +122,18 @@ export default function LandingSection({ scrollY }: LandingSectionProps) {
         className="absolute bottom-16 left-1/2 -translate-x-1/2"
       >
         <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="flex flex-col items-center gap-2"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, delay: 0.75 }}
         >
-          <span className="kicker !tracking-[0.3em] text-bone-faint">Scroll</span>
-          <span className="text-3xl leading-none text-bone">↓</span>
+          <motion.div
+            animate={{ y: [0, 10, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            className="flex flex-col items-center gap-2"
+          >
+            <span className="kicker !tracking-[0.3em] text-bone-faint">Scroll</span>
+            <span className="text-3xl leading-none text-bone">↓</span>
+          </motion.div>
         </motion.div>
       </motion.div>
     </section>
