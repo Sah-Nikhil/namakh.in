@@ -51,7 +51,7 @@ export default function ScienceSection() {
 
           {/* Graph column */}
           <Reveal delay={0.12} className="lg:col-span-7">
-            <div className="rounded-3xl border border-line bg-ink-2/60 p-3 md:p-6 overflow-hidden">
+            <div className="rounded-3xl border border-line p-3 md:p-6 overflow-hidden">
               <NMKGraph />
             </div>
           </Reveal>
