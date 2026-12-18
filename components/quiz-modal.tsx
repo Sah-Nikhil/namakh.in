@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronRight, Check, DivideCircle } from "lucide-react";
+import { X, ChevronRight, Check } from "lucide-react";
 import Link from "next/link";
 
 interface QuizOption {
@@ -113,61 +113,6 @@ export default function QuizModal({ isOpen, onClose }: { isOpen: boolean; onClos
   };
 
   const handleOptionSelect = (qId: number, val: string, multi: boolean) => {
-    setAnswers((prev) => {
-      const current = prev[qId] || [];
-      if (multi) {
-        if (current.includes(val)) return { ...prev, [qId]: current.filter((v) => v !== val) };
-        return { ...prev, [qId]: [...current, val] };
-      }
-      return { ...prev, [qId]: [val] };
-    });
-
-    if (!multi) {
-        setTimeout(() => {
-            // Need to check currentStep again or rely on closure? Closure is fine since we don't depend on stale state for next step calc here, but accessing currentStep state inside timeout might be stale if it changed quickly?
-            // Actually, best to just call handleNext();
-            // But handleNext uses currentStep state.
-            // Let's us functional update on setCurrentStep if possible, or just trust the closure capture is "current enough" since user can't click fast.
-            // A clearer way:
-            setCurrentStep((prevStep) => {
-                if (prevStep < questions.length - 1) {
-                    return prevStep + 1;
-                } else {
-                    // This is side effect inside setState, strictly discouraged but might work.
-                    // Better:
-                    return prevStep;
-                }
-            });
-            // Actually, we can just check if we are at the end.
-            if (currentStep === questions.length - 1) {
-                 calculateResult(); // This might use stale 'answers' if setAnswers hasn't flushed?
-                 // React batching usually handles this in event handlers, but timeout breaks batching in React 17-, fine in 18.
-                 // To be safe, calculateResult relies on 'answers'.
-            } else {
-                setCurrentStep(c => c + 1);
-            }
-        }, 200);
-
-        // Wait, if I use functional update for setAnswers, 'answers' variable in scope is STALE.
-        // calculateResult uses 'answers' state.
-        // If I call calculateResult inside timeout, it uses 'answers' from closure (STALE).
-        // So for the last question, auto-advance is tricky if it triggers result.
-        // Let's keep it simple: check if it's the last question.
-        if (qId === 6) { // Hardcoded or check index
-             // Just let user click next for the last one? Or force update?
-             // Or use a useEffect to listen to answers change?
-        }
-    }
-  };
-
-  // Refined auto-advance logic to avoid stale state issues:
-  // We'll use a useEffect to detect answer changes for single-select questions and advance.
-  // But wait, we want a delay.
-
-  // Let's rewrite handleOptionSelect to be simpler and trust React 18 auto-batching or just accept small race condition is unlikely for single user click.
-  // Actually, for the last question, we must ensure answers are updated.
-
-  const handleOptionSelectSimple = (qId: number, val: string, multi: boolean) => {
       let newAnswers = {...answers};
       if (multi) {
           const current = newAnswers[qId] || [];
@@ -289,7 +234,7 @@ export default function QuizModal({ isOpen, onClose }: { isOpen: boolean; onClos
                     return (
                       <button
                         key={opt.value}
-                        onClick={() => handleOptionSelectSimple(questions[currentStep].id, opt.value, !!questions[currentStep].multiSelect)}
+                        onClick={() => handleOptionSelect(questions[currentStep].id, opt.value, !!questions[currentStep].multiSelect)}
                         className={`p-4 rounded-xl text-left border transition-all duration-200 flex items-center justify-between group ${
                           isSelected
                             ? "bg-bone text-ink border-bone"
