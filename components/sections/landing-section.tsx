@@ -2,6 +2,12 @@
 
 import Image from "next/image";
 import { motion, useTransform, MotionValue } from "framer-motion";
+import { HeroBackdrop } from "@/components/ui/hero-backdrop";
+import {
+  DropletTrigger,
+  HeroBubbles,
+  useHeroBubbles,
+} from "@/components/bubbles/hero-bubbles";
 
 interface LandingSectionProps {
   scrollY: MotionValue<number>;
@@ -10,40 +16,31 @@ interface LandingSectionProps {
 /**
  * Hero — preserves the loved scroll-driven NAMAKH wordmark slide + bouncing
  * arrow, re-set on an editorial "saline" backdrop instead of the colour blobs.
+ *
+ * Easter egg: tapping the backdrop droplet rapidly brings the old mouse-following
+ * bubbles back behind the type (see components/bubbles/hero-bubbles.tsx). Until
+ * then the hero renders exactly as it would without it.
  */
 export default function LandingSection({ scrollY }: LandingSectionProps) {
   // Scroll-driven choreography (preserved behaviour)
   const logoScale = useTransform(scrollY, [0, 320], [1, 0.42]);
   const logoY = useTransform(scrollY, [0, 320], [0, -36]);
   const opacity = useTransform(scrollY, [0, 220, 320], [1, 0.6, 0]);
+  const dropletVisibility = useTransform(opacity, (value) => (value > 0 ? "visible" : "hidden"));
   const bgY = useTransform(scrollY, [0, 600], [0, 120]);
+  const bubbles = useHeroBubbles();
 
   return (
     <section className="relative h-screen w-full overflow-hidden flex items-center justify-center">
-      {/* ---- Editorial saline backdrop ---- */}
-      <motion.div style={{ y: bgY }} className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-ink" />
-        {/* soft saline glows */}
-        <div className="drift-slow absolute -top-1/3 left-1/2 h-[80vh] w-[80vh] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,_rgba(243,185,198,0.16),_transparent_62%)] blur-2xl" />
-        <div className="drift-slower absolute top-1/4 -right-32 h-[55vh] w-[55vh] rounded-full bg-[radial-gradient(circle,_rgba(127,178,255,0.12),_transparent_60%)] blur-2xl" />
-        <div className="drift-slow absolute bottom-0 -left-24 h-[50vh] w-[50vh] rounded-full bg-[radial-gradient(circle,_rgba(215,219,224,0.08),_transparent_60%)] blur-2xl" />
-        {/* hairline editorial grid */}
-        <div
-          className="absolute inset-0 opacity-[0.5]"
-          style={{
-            backgroundImage:
-              "linear-gradient(var(--color-line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--color-line-soft) 1px, transparent 1px)",
-            backgroundSize: "88px 88px",
-          }}
-        />
-        {/* vignette to seat the wordmark */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_rgba(11,11,13,0.85)_100%)]" />
-      </motion.div>
+      {/* ---- Editorial saline backdrop (+ hidden bubbles, off by default) ---- */}
+      <HeroBackdrop y={bgY}>
+        <HeroBubbles variant={bubbles.variant} />
+      </HeroBackdrop>
 
+      {/* Droplet. The layer ignores the pointer; only the trigger inside takes it. */}
       <motion.div
-        style={{ opacity }}
+        style={{ opacity, visibility: dropletVisibility }}
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
-        aria-hidden="true"
       >
         <motion.div style={{ scale: logoScale, y: logoY }}>
           <motion.div
@@ -54,13 +51,18 @@ export default function LandingSection({ scrollY }: LandingSectionProps) {
               ease: [0.22, 1, 0.36, 1],
               opacity: { duration: 0.15 },
             }}
+            className="relative"
           >
+            <DropletTrigger
+              pressed={bubbles.variant !== null}
+              onTap={bubbles.onDropletTap}
+            />
             <Image
               src="/assets/namakh_logo_droplet.png"
               alt=""
               width={610}
               height={347}
-              className="h-auto w-[110vw] max-w-[1000px] opacity-[0.16]"
+              className="h-auto w-[110vw] max-w-[1000px] opacity-[0.16] peer-focus-visible:opacity-[0.38]"
             />
           </motion.div>
         </motion.div>
@@ -82,7 +84,7 @@ export default function LandingSection({ scrollY }: LandingSectionProps) {
       </motion.div>
 
       {/* ---- Wordmark (scroll-driven) ---- */}
-      <motion.div style={{ opacity }} className="relative z-10">
+      <motion.div style={{ opacity }} className="pointer-events-none relative z-10">
         <motion.div
           style={{ scale: logoScale, y: logoY }}
           className="flex flex-col items-center"
@@ -107,7 +109,7 @@ export default function LandingSection({ scrollY }: LandingSectionProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="-mt-2 max-w-xl px-6 text-center text-base font-light leading-snug text-bone-dim md:text-xl"
+            className="pointer-events-auto -mt-2 max-w-xl px-6 text-center text-base font-light leading-snug text-bone-dim md:text-xl"
           >
             {" "}
             {/* <span className="text-bone italic font-display">Precision electrolytes.</span>{" "} */}
